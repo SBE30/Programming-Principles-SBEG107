@@ -7,7 +7,7 @@
 1. [Logical Conditions (Boolean expressions)](#1-logical-conditions)
 2. [The `if` statement](#2-the-if-statement)
 3. [The `else` statement](#3-the-else-statement)
-4. [The `else if` statement](#4-the-else-if-statement)
+4. [The `else if` statement](#4-the-else-if-statement) 
 5. [Short-hand if...else (Ternary operator)](#5-short-hand-ifelse-ternary-operator)
 6. [The `switch` statement](#6-the-switch-statement)
 7. [Exercise: greatest of three numbers (and why 2 versions fail)](#7-exercise-greatest-of-three-numbers)
