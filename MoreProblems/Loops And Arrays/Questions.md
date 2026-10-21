@@ -1,6 +1,6 @@
 # Java Loop & Array Programming Questions
 
-## Basic to Advanced Level (50 Questions)
+## Basic to Advanced Level (40 Questions)
 
 ### BASIC LEVEL (1–20)
 
@@ -43,7 +43,7 @@
 34. Find frequency of each element in array.
 35. Rotate array elements left by one position.
 
-### ADVANCED LEVEL (36–50)
+### ADVANCED LEVEL (36–40)
 
 36. Rotate array elements right by one position.
 37. Find common elements between two arrays.
