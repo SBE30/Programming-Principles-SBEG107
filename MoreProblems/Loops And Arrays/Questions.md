@@ -48,5 +48,4 @@
 36. Rotate array elements right by one position.
 37. Find common elements between two arrays.
 38. Check whether array is sorted or not.
-39. Find missing number in an array.
-40. Split array into two halves.
+39. Split array into two halves.
