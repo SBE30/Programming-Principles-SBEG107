@@ -2,6 +2,7 @@
 
 ## Contents
 
+- [The basics](#the-basics)
 - [Lecture 1: Introduction to Programming (variables, names, data types)](#lecture-1-introduction-to-programming-variables-names-data-types)
 - [Lecture 2: Math and Operators](#lecture-2-math-and-operators)
 - [Lecture 3: Conditional Statements](#lecture-3-conditional-statements)
@@ -16,6 +17,28 @@
 - [Tutorial 4: 2D Arrays, ArrayLists and Methods](#tutorial-4-2d-arrays-arraylists-and-methods)
 - [Tutorial 5: Classes, Objects, this, static and Access Modifiers](#tutorial-5-classes-objects-this-static-and-access-modifiers)
 - [Tutorial 6: The Four Pillars of OOP](#tutorial-6-the-four-pillars-of-oop)
+
+---
+
+## The basics
+
+A **compilation error** is found by `javac` before the program runs. No class file is produced, and you cannot catch it. It is not an exception.
+
+An **exception** or **error** is an object thrown while the program runs.
+
+```
+Throwable
+├── Error                      (unchecked: serious JVM problems)
+└── Exception                  (checked: must be caught or declared)
+    └── RuntimeException       (unchecked: usually a bug in the code)
+```
+
+| Kind | Detected | Must catch or declare? | Example |
+|---|---|---|---|
+| Compilation error | Compile time | Not applicable | `cannot find symbol` |
+| Checked exception | Run time | Yes (the compiler enforces it) | `IOException` |
+| Unchecked exception | Run time | No | `NullPointerException` |
+| Error | Run time | No, and you usually should not catch it | `OutOfMemoryError` |
 
 ---
 
