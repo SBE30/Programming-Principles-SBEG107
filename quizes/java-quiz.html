@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Errors Quiz</title>
+<meta name="claude:search" content="A multiple-choice quiz on Java compile errors and runtime exceptions. Pick a lecture or tutorial topic, answer questions about short code snippets, see an explanation after each, and retry the ones you missed.">
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2230; --muted:#5d6678; --line:#d9dde5; --accent:#2f5fd0; --ok:#1c7c43; --okbg:#e5f4ea; --bad:#b3261e; --badbg:#fbe9e7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1116; --card:#171b23; --text:#e8ebf1; --muted:#9aa3b5; --line:#303746; --accent:#7ea2ff; --ok:#6fd195; --okbg:#14301f; --bad:#ff9a92; --badbg:#3a1a18; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, Segoe UI, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:24px 16px 48px; }
+  h1 { margin:0 0 4px; font-size:1.6rem; }
+  p.sub { margin:0 0 20px; color:var(--muted); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  pre { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; overflow-x:auto; font:14px/1.5 Consolas, monospace; }
+  button, select { font:inherit; color:inherit; border:1px solid var(--line); background:var(--card); border-radius:8px; padding:10px 14px; }
+  button { cursor:pointer; }
+  button:hover:not(:disabled) { border-color:var(--accent); }
+  button:disabled { cursor:default; }
+  .option { display:block; width:100%; text-align:left; margin-top:10px; }
+  .option.right { background:var(--okbg); border-color:var(--ok); color:var(--ok); }
+  .option.wrong { background:var(--badbg); border-color:var(--bad); color:var(--bad); }
+  .primary { background:var(--accent); border-color:var(--accent); color:var(--bg); margin-top:16px; }
+  .meta { color:var(--muted); font-size:.9rem; display:flex; justify-content:space-between; gap:12px; }
+  progress { width:100%; height:6px; accent-color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Java Errors Quiz</h1>
+  <p class="sub">Compile errors and runtime exceptions from your lectures and tutorials.</p>
+  <div class="card" id="app"></div>
+</main>
+<script>
+// [topic, question, code, correct answer, wrong, wrong, wrong, explanation]
+const Q = [
+["Lecture 1","What happens?","int myVar = 1;\nmyvar++;","cannot find symbol","Prints 2","NullPointerException","variable is already defined","Java names are case sensitive, so myvar was never declared."],
+["Lecture 1","What happens?","final int x = 1;\nx = 2;","Compile error: cannot assign a value to final variable","x becomes 2","ArithmeticException","The line is ignored","A final variable gets its value only once."],
+["Lecture 1","Which declaration compiles?","","int _count;","int 2value;","double total#;","String class;","Names can start with a letter, _ or $, and cannot be keywords."],
+["Lecture 2","What happens?","int x = 1.75 * 3;","Compile error: possible lossy conversion","x is 5","x is 6","ArithmeticException","The result is a double. Cast it with (int) to store it in an int."],
+["Lecture 2","What happens when this runs?","int a = 17 / 0;","ArithmeticException","a is 0","a is Infinity","Compile error","Integer division by zero throws at run time."],
+["Lecture 2","What is printed?","System.out.println(17.0 / 0);","Infinity","ArithmeticException","0.0","Compile error","Floating point division by zero does not throw."],
+["Lecture 3","What happens?","int x = 1;\nif (x = 5) { }","Compile error: incompatible types","The block runs","The block is skipped","ClassCastException","x = 5 is an int, but if needs a boolean. Use ==."],
+["Lecture 3","Which error appears?","int a = 2, b = 1, x;\nif (a > b);\n  x = 1;\nelse\n  x = 2;","'else' without 'if'","missing return statement","unreachable statement","duplicate case label","The ; after the condition ends the if statement."],
+["Lecture 3","What is printed?","switch (1) {\n  case 1: System.out.print(\"A\");\n  case 2: System.out.print(\"B\");\n}","AB","A","B","Compile error","Without break, execution falls through to the next case."],
+["Lecture 4","What happens when this runs?","int[] a = {1, 2, 3};\nSystem.out.println(a[3]);","ArrayIndexOutOfBoundsException","Prints 3","Prints 0","Compile error","Valid indexes are 0 to length - 1."],
+["Lecture 4","What happens?","while (true) { }\nint y = 1;","Compile error: unreachable statement","StackOverflowError","y is 1","OutOfMemoryError","The compiler knows the loop never ends."],
+["Lecture 5","What happens?","int f(boolean b) {\n  if (b) return 1;\n}","Compile error: missing return statement","Returns 0 when b is false","Returns null","IllegalArgumentException","Every path of a non-void method must return a value."],
+["Lecture 5","What happens when f(5) is called?","static int f(int n) {\n  return n * f(n - 1);\n}","StackOverflowError","Returns 120","ArithmeticException","Compile error","There is no base case, so the recursion never stops."],
+["Lecture 5","What happens?","void greet() { }\n\npublic static void main(String[] args) {\n  greet();\n}","Compile error: non-static method referenced from a static context","greet() runs","NullPointerException","StackOverflowError","Make greet() static, or call it on an object."],
+["Lecture 6","What happens when this runs?","Car c = null;\nc.drive();   // drive() is an instance method","NullPointerException","Nothing","ClassCastException","cannot find symbol","There is no object to call the method on."],
+["Lecture 7","What happens?","class Car {\n  Car(String color) { }\n}\n// elsewhere\nCar c = new Car();","Compile error: constructor cannot be applied to given types","A default constructor runs","color is null","NullPointerException","Once you write a constructor, Java no longer adds the default one."],
+["Lecture 8","What happens?","class Car { private String color; }\n// in another class\nnew Car().color = \"red\";","Compile error: color has private access","color becomes red","IllegalAccessError every time","The line is ignored","Use a setter method."],
+["Lecture 8","Which line is a compile error?","","class C extends A, B { }","class B extends A { }","class C extends B { }  // B extends A","class D extends A implements I { }","A class can extend only one class."],
+["Tutorial 1","What happens?","int x = 53;\nchar a = x;","Compile error: possible lossy conversion","a is '5'","a is \"53\"","ClassCastException","A variable int needs a cast: (char) x."],
+["Tutorial 1","What happens when this runs?","\"hello\".charAt(5);","StringIndexOutOfBoundsException","Returns 'o'","Returns null","Compile error","The last index is 4."],
+["Tutorial 1","The user types abc. What happens?","int n = input.nextInt();  // input is a Scanner","InputMismatchException","n is 0","NumberFormatException is printed and n is -1","Compile error","Check with hasNextInt() first."],
+["Tutorial 2","What happens when this runs?","enum Color { RED }\n// ...\nColor.valueOf(\"red\");","IllegalArgumentException","Returns Color.RED","Returns null","Compile error","valueOf needs the exact constant name."],
+["Tutorial 2","What happens?","enum Color { RED }\n// ...\nColor c = new Color();","Compile error: enum classes may not be instantiated","c is RED","c is null","UnsupportedOperationException","Use Color.RED."],
+["Tutorial 3","What happens when this runs?","int[] a = new int[-5];","NegativeArraySizeException","An empty array","ArrayIndexOutOfBoundsException","Compile error","It compiles, but the size is rejected at run time."],
+["Tutorial 4","What happens when this runs?","ArrayList<Integer> list = new ArrayList<>();\nlist.add(1);\nlist.get(1);","IndexOutOfBoundsException","Returns 1","Returns null","ArrayStoreException","The only valid index is 0."],
+["Tutorial 4","What happens?","void f() { }\nint f() { return 1; }","Compile error: method is already defined","Valid overloading","The second method wins","StackOverflowError","Changing only the return type does not overload a method."],
+["Tutorial 5","What happens?","class T {\n  public static void main(String[] args) {\n    Object o = this;\n  }\n}","Compile error: this cannot be referenced from a static context","o refers to a new T","o is null","NullPointerException","A static method has no current object."],
+["Tutorial 5","What is printed?","// Box has: int w;\nBox a = new Box();\nBox b = a;\nb.w = 7;\nSystem.out.println(a.w);","7","0","null","Compile error","a and b refer to the same object."],
+["Tutorial 6","What happens?","abstract class Shape { }\n// ...\nShape s = new Shape();","Compile error: Shape is abstract","s is null","InstantiationError every time","An empty Shape is created","Abstract classes cannot be instantiated."],
+["Tutorial 6","What happens when this runs?","// Cat and Dog both extend Animal\nAnimal a = new Cat();\nDog d = (Dog) a;","ClassCastException","d is a Cat","d is null","Compile error","The object is really a Cat. Check with instanceof."]
+];
+
+const app = document.getElementById('app');
+let list = [], i = 0, score = 0, missed = [];
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function shuffle(a) {
+  for (let k = a.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [a[k], a[j]] = [a[j], a[k]];
+  }
+  return a;
+}
+function button(text, cls, onClick) {
+  const b = el('button', text, cls);
+  b.onclick = onClick;
+  return b;
+}
+function start(questions) {
+  list = shuffle([...questions]); i = 0; score = 0; missed = [];
+  show();
+}
+function home() {
+  app.replaceChildren(el('p', 'Choose what to practise:'));
+  const sel = el('select');
+  sel.setAttribute('aria-label', 'Topic');
+  ['All topics', 'All lectures', 'All tutorials', ...new Set(Q.map(q => q[0]))].forEach(t => sel.append(el('option', t)));
+  const go = button('Start', 'primary', () => {
+    const t = sel.value;
+    start(Q.filter(q => t === 'All topics' || q[0] === t ||
+      (t === 'All lectures' && q[0].startsWith('Lecture')) ||
+      (t === 'All tutorials' && q[0].startsWith('Tutorial'))));
+  });
+  go.style.marginLeft = '8px';
+  app.append(sel, go);
+}
+function show() {
+  const q = list[i];
+  const [topic, text, code, right] = q;
+  const meta = el('div', undefined, 'meta');
+  meta.append(el('span', `${topic} · Question ${i + 1} of ${list.length}`), el('span', `Score ${score}`));
+  const bar = el('progress');
+  bar.max = list.length; bar.value = i;
+  app.replaceChildren(meta, bar, el('h3', text));
+  if (code) app.append(el('pre', code));
+
+  shuffle(q.slice(3, 7)).forEach(choice => {
+    const b = button(choice, 'option', () => {
+      app.querySelectorAll('.option').forEach(o => {
+        o.disabled = true;
+        if (o.textContent === right) o.classList.add('right');
+      });
+      if (choice === right) score++;
+      else { b.classList.add('wrong'); missed.push(q); }
+      meta.lastChild.textContent = `Score ${score}`;
+      const note = el('p', (choice === right ? 'Correct. ' : 'Not quite. ') + q[7]);
+      note.setAttribute('role', 'status');
+      const next = button(i + 1 < list.length ? 'Next question' : 'See result', 'primary', () => {
+        i++;
+        i < list.length ? show() : result();
+      });
+      app.append(note, next);
+    });
+    app.append(b);
+  });
+}
+function result() {
+  app.replaceChildren(
+    el('h2', `${score} / ${list.length}`),
+    el('p', `You got ${Math.round(100 * score / list.length)}% correct.`)
+  );
+  if (missed.length) app.append(button(`Retry ${missed.length} missed`, 'primary', () => start(missed)), ' ');
+  app.append(button('Back to topics', 'primary', home));
+}
+home();
+</script>
+</body>
+</html>
